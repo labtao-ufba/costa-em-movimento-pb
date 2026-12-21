@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Costa em Movimento: João Pessoa, Cabedelo e Região</title>
-<meta name="claude:search" content="Mapa interativo da costa da Paraíba, de João Pessoa e Cabedelo até Lucena e a Baía da Traição, com estimativas de maré, correntes e vento de modelos públicos atualizadas automaticamente. Partículas animadas mostram a água entrando e saindo dos estuários e o vento sobre o mar e a terra; o leitor escolhe a hora numa linha do tempo de quatro dias e vê os melhores horários de maré baixa para as piscinas naturais. Estilo de carta náutica.">
+<meta name="claude:search" content="Mapa interativo da costa da Paraíba, da Ponta do Seixas e João Pessoa a Cabedelo e Lucena, com estimativas de maré, correntes e vento de modelos públicos atualizadas automaticamente. Partículas animadas mostram a água entrando e saindo do estuário do rio Paraíba e o vento sobre o mar e a terra; o leitor escolhe a hora numa linha do tempo de quatro dias e vê os melhores horários de maré baixa para as piscinas naturais. Estilo de carta náutica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -48,14 +48,14 @@ header p.aviso{color:var(--ink);border-left:4px solid var(--acc);padding-left:10
   </div>
   <header class="wrap">
     <h1>Costa em Movimento <span>João Pessoa, Cabedelo e Região</span></h1>
-    <p>Maré, correntes e vento estimados por modelos públicos para a costa de João Pessoa, Cabedelo, Lucena e Baía da Traição, com nova previsão a cada 3 horas.</p>
+    <p>Maré, correntes e vento estimados por modelos públicos para a costa entre a Ponta do Seixas, João Pessoa, Cabedelo e Lucena, com nova previsão a cada 3 horas.</p>
     <p class="aviso"><b>Previsão de modelos numéricos, não medição em tempo real.</b> Não use para navegação.</p>
   </header>
 </div>
 <div class="wrap"><p class="demo" id="demo" hidden>Dados de exemplo: os números abaixo são sintéticos. O script de atualização ainda não rodou nesta cópia.</p></div>
 
 <style>
-.map{position:relative;width:100%;aspect-ratio:1400/1818;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;background:#14404f}
+.map{position:relative;width:100%;aspect-ratio:1400/1962;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;background:#14404f}
 .map img,.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-size:clamp(9px,1.25vw,15px);line-height:1.1}
 .lb.t{color:#23282a;font-weight:600;text-shadow:0 0 3px #efe9da,0 0 3px #efe9da,0 0 6px #efe9da}
@@ -77,7 +77,7 @@ header p.aviso{color:var(--ink);border-left:4px solid var(--acc);padding-left:10
 <div class="wrap duo">
 <section>
   <div class="map" id="map">
-    <img src="base.webp" alt="Mapa estilizado da costa da Paraíba, de João Pessoa à Baía da Traição">
+    <img src="base.webp" alt="Mapa estilizado da costa da Paraíba, da Ponta do Seixas a Lucena, com o estuário do rio Paraíba">
     <canvas id="cv"></canvas>
     <div id="labels"></div>
     <svg class="compass" viewBox="-30 -30 60 60" aria-label="Norte para cima"><circle r="27" fill="rgba(14,46,58,.8)" stroke="#d9eef2"/><path d="M0-4 7 20 0 14-7 20Z" fill="#d9eef2"/><text x="0" y="-9" text-anchor="middle" font-size="11" fill="#d9eef2" font-family="Barlow" font-weight="600">N</text></svg>
@@ -149,12 +149,12 @@ header p.aviso{color:var(--ink);border-left:4px solid var(--acc);padding-left:10
   <div>
     <h2>De onde vêm os números</h2>
     <p><b>No mar aberto:</b> correntes previstas pelo modelo SMOC (Copernicus/Météo-France); aqui a corrente costeira corre para o norte-noroeste. <b>Vento:</b> previsão a 10 m dos modelos globais. <b>Maré:</b> nível do mar previsto em frente à barra de Cabedelo.</p>
-    <p><b>Nos estuários</b> dos rios Paraíba, Miriri e Mamanguape não há dado público de corrente. O desenho vem do modelo de enchimento do LAB.TAO, comandado pela maré prevista: quanto mais rápido o nível sobe ou desce, mais forte a corrente. A vazão dos rios não entra nesta versão.</p>
+    <p><b>No estuário</b> do rio Paraíba, entre Cabedelo, Bayeux e a ilha da Restinga, não há dado público de corrente. O desenho vem do modelo de enchimento do LAB.TAO, comandado pela maré prevista: quanto mais rápido o nível sobe ou desce, mais forte a corrente. A vazão dos rios não entra nesta versão.</p>
   </div>
 </section>
 <section class="wrap note">
   <p><b>Previsão de modelos, não medição — não use para navegação.</b> Os modelos têm resolução de cerca de 8 km e perdem precisão perto da costa. Para horários oficiais de preamar e baixa-mar, consulte as Tábuas de Marés da Marinha do Brasil (DHN/CHM).</p>
-  <p>Dados: <a href="https://open-meteo.com/" style="color:var(--ink)">Open-Meteo</a> (uso não comercial). Correntes e maré: Copernicus Marine Service, Météo-France SMOC, doi:10.48670/moi-00017 e doi:10.48670/moi-00016. Vento: modelos ECMWF, NOAA NCEP e DWD via Open-Meteo. Linha de costa: GSHHG, resolução completa (Wessel &amp; Smith, NOAA/NCEI, LGPL). Limites municipais: IBGE. Modelo dos estuários: LAB.TAO / ICTI-UFBA. Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.</p>
+  <p>Dados: <a href="https://open-meteo.com/" style="color:var(--ink)">Open-Meteo</a> (uso não comercial). Correntes e maré: Copernicus Marine Service, Météo-France SMOC, doi:10.48670/moi-00017 e doi:10.48670/moi-00016. Vento: modelos ECMWF, NOAA NCEP e DWD via Open-Meteo. Linha de costa: GSHHG, resolução completa (Wessel &amp; Smith, NOAA/NCEI, LGPL). Limites municipais: IBGE. Modelo do estuário: LAB.TAO / ICTI-UFBA. Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.</p>
   <p id="cite">Como citar: Sena, A. L. S. <i>Costa em Movimento: João Pessoa, Cabedelo e Região</i>. LAB.TAO / ICTI-UFBA. Zenodo. DOI em registro.</p>
 </section>
 
@@ -186,9 +186,9 @@ footer svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:
 <script>
 {
 const $=id=>document.getElementById(id);
-const W=-35.05,S=-7.20,E=-34.60,N=-6.62,KX=Math.cos(6.9*Math.PI/180);
-const L=[['Oceano Atlântico',-34.70,-6.95,'s big'],['Rio Paraíba',-34.915,-7.06,'t ilha'],['Rio Mamanguape',-35.00,-6.80,'t ilha'],['Rio Miriri',-34.96,-6.885,'t ilha'],
-['João Pessoa',-34.865,-7.12,'t'],['Ponta do Seixas',-34.80,-7.165,'t pt'],['Cabedelo',-34.835,-6.985,'t'],['Bayeux',-34.93,-7.125,'t'],['Lucena',-34.895,-6.90,'t'],['Barra de Mamanguape',-34.935,-6.755,'t'],['Baía da Traição',-34.955,-6.69,'t'],
+const W=-34.97,S=-7.18,E=-34.74,N=-6.86,KX=Math.cos(6.9*Math.PI/180);
+const L=[['Oceano Atlântico',-34.775,-7.03,'s big'],['Rio Paraíba',-34.915,-7.06,'t ilha'],['Ilha da Restinga',-34.848,-6.992,'t ilha'],
+['João Pessoa',-34.865,-7.12,'t'],['Tambaú',-34.83,-7.115,'t'],['Ponta do Seixas',-34.80,-7.155,'t pt'],['Cabedelo',-34.835,-6.985,'t'],['Bayeux',-34.93,-7.125,'t'],['Lucena',-34.895,-6.90,'t'],
 ['Picãozinho',-34.808,-7.105,'s pt'],['Areia Vermelha',-34.818,-6.955,'s pt']];
 $('labels').innerHTML=L.map(([n,lo,la,c])=>`<div class="lb ${c}" style="left:${(lo-W)/(E-W)*100}%;top:${(N-la)/(N-S)*100}%">${n}</div>`).join('');
 function scale(){$('bar').style.width=(10/(111.32*KX)/(E-W)*$('map').clientWidth)+'px'}

@@ -3,11 +3,11 @@ message: "Se usar este software, por favor cite-o como abaixo."
 type: software
 title: "Costa em Movimento: João Pessoa, Cabedelo e Região"
 abstract: >-
-  Mapa interativo da costa da Paraíba (Brasil), de João Pessoa e Cabedelo até
-  Lucena e a Baía da Traição. Combina previsões públicas de maré, correntes
+  Mapa interativo da costa da Paraíba (Brasil), da Ponta do Seixas e João Pessoa
+  até Cabedelo e Lucena. Combina previsões públicas de maré, correntes
   (Copernicus Marine / Météo-France SMOC) e vento (via Open-Meteo), atualizadas
-  a cada 3 horas, com um modelo esquemático de enchimento dos estuários dos
-  rios Paraíba, Miriri e Mamanguape desenvolvido no LAB.TAO. Inclui horários de
+  a cada 3 horas, com um modelo esquemático de enchimento do estuário do
+  rio Paraíba desenvolvido no LAB.TAO. Inclui horários de
   maré baixa diurna para as piscinas naturais. Material de divulgação
   científica; não se destina à navegação.
 authors:

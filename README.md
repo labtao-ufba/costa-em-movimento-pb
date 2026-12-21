@@ -1,6 +1,6 @@
 # Costa em Movimento: João Pessoa, Cabedelo e Região
 
-Mapa interativo da costa da Paraíba, de João Pessoa e Cabedelo até Lucena e a Baía da Traição, com estimativas de maré, correntes e vento atualizadas a cada 3 horas. LAB.TAO / ICTI-UFBA.
+Mapa interativo da costa da Paraíba, da Ponta do Seixas e João Pessoa até Cabedelo e Lucena, com estimativas de maré, correntes e vento atualizadas a cada 3 horas. LAB.TAO / ICTI-UFBA.
 
 **Mapa:** https://labtao-ufba.github.io/costa-em-movimento-pb/
 
@@ -8,7 +8,7 @@ Mapa interativo da costa da Paraíba, de João Pessoa e Cabedelo até Lucena e a
 
 - Maré prevista em frente à barra de Cabedelo, com preamares e baixa-mares dos próximos dias.
 - Correntes no mar aberto (Copernicus/Météo-France SMOC) e vento a 10 m (modelos globais), via Open-Meteo.
-- Corrente de maré nos estuários dos rios Paraíba, Miriri e Mamanguape: modelo esquemático de enchimento do LAB.TAO, comandado pela maré prevista (sem vazão fluvial).
+- Corrente de maré no estuário do rio Paraíba: modelo esquemático de enchimento do LAB.TAO, comandado pela maré prevista (sem vazão fluvial).
 - Melhores horários de maré baixa durante o dia para as piscinas naturais (Picãozinho, Seixas, Areia Vermelha).
 
 ## Atualização
