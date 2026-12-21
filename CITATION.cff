@@ -15,6 +15,7 @@ authors:
     given-names: André Luis Sousa
     orcid: "https://orcid.org/0000-0001-8370-9987"
     affiliation: "Laboratório de Tecnologia Atmosférica e Oceânica (LAB.TAO), Instituto de Ciência, Tecnologia e Inovação (ICTI), Universidade Federal da Bahia (UFBA)"
+doi: 10.5281/zenodo.25495637
 version: "1.0.0"
 date-released: "2026-12-21"
 license: Apache-2.0

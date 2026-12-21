@@ -1,5 +1,7 @@
 # Costa em Movimento: João Pessoa, Cabedelo e Região
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25495637.svg)](https://doi.org/10.5281/zenodo.25495637)
+
 Mapa interativo da costa da Paraíba, da Ponta do Seixas e João Pessoa até Cabedelo e Lucena, com estimativas de maré, correntes e vento atualizadas a cada 3 horas. LAB.TAO / ICTI-UFBA.
 
 **Mapa:** https://labtao-ufba.github.io/costa-em-movimento-pb/
