@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costa em Movimento: João Pessoa, Cabedelo e Região</title>
+<meta name="claude:search" content="Mapa interativo da costa da Paraíba, de João Pessoa e Cabedelo até Lucena e a Baía da Traição, com estimativas de maré, correntes e vento de modelos públicos atualizadas automaticamente. Partículas animadas mostram a água entrando e saindo dos estuários e o vento sobre o mar e a terra; o leitor escolhe a hora numa linha do tempo de quatro dias e vê os melhores horários de maré baixa para as piscinas naturais. Estilo de carta náutica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#04284e;--sea2:#034f83;--ink:#eef0ea;--mut:#a9c3d1;--sand:#e8e2d2;--acc:#ffb347;--line:#4d7b99}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#034f83 0,#04284e 700px) no-repeat,#04284e;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden}
+.top svg.wv{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:18px;padding:18px 0 6px;position:relative}
+.brand img.l{height:52px;width:auto}.brand img.u{height:62px;width:auto}
+.brand i{width:2px;height:46px;background:rgba(255,255,255,.55)}
+.brand .stamp{margin-left:auto}
+header{padding:8px 0 10px;position:relative}
+header h1{font-size:clamp(34px,5.4vw,60px)}
+header h1 span{display:block;color:#9fdcf2}
+header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+header p.aviso{color:var(--ink);border-left:4px solid var(--acc);padding-left:10px}
+.stamp{font-size:14px;color:var(--mut);text-align:right}
+.stamp b{color:var(--ink)}
+.demo{background:var(--acc);color:#1b2427;border-radius:8px;padding:8px 12px;font-weight:600;margin:0 0 12px}
+.demo[hidden]{display:none}
+@media(max-width:600px){.brand img.l{height:38px}.brand img.u{height:46px}.brand i{height:34px}.brand .stamp{flex-basis:100%;text-align:left;margin:4px 0 0}.brand{flex-wrap:wrap}}
+</style>
+<div class="top">
+  <svg class="wv" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V70C1000 110 800 40 600 75S200 110 0 60Z" fill="rgba(95,200,232,.07)"/><path d="M0 0H1200V40C950 80 750 15 550 50S180 70 0 30Z" fill="rgba(95,200,232,.06)"/></svg>
+  <div class="wrap brand">
+    <img class="l" src="img/labtao.png" alt="LAB.TAO — Laboratório de Tecnologia Atmosférica e Oceânica">
+    <i aria-hidden="true"></i>
+    <img class="u" src="img/ufba.png" alt="UFBA — Universidade Federal da Bahia">
+    <div class="stamp" id="stamp">carregando dados…</div>
+  </div>
+  <header class="wrap">
+    <h1>Costa em Movimento <span>João Pessoa, Cabedelo e Região</span></h1>
+    <p>Maré, correntes e vento estimados por modelos públicos para a costa de João Pessoa, Cabedelo, Lucena e Baía da Traição, com nova previsão a cada 3 horas.</p>
+    <p class="aviso"><b>Previsão de modelos numéricos, não medição em tempo real.</b> Não use para navegação.</p>
+  </header>
+</div>
+<div class="wrap"><p class="demo" id="demo" hidden>Dados de exemplo: os números abaixo são sintéticos. O script de atualização ainda não rodou nesta cópia.</p></div>
+
+<style>
+.map{position:relative;width:100%;aspect-ratio:1400/1818;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;background:#14404f}
+.map img,.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-size:clamp(9px,1.25vw,15px);line-height:1.1}
+.lb.t{color:#23282a;font-weight:600;text-shadow:0 0 3px #efe9da,0 0 3px #efe9da,0 0 6px #efe9da}
+.lb.t::before{content:"";position:absolute;left:50%;top:-9px;width:6px;height:6px;margin-left:-3px;background:#23282a;border-radius:50%}
+.lb.pt::before{border-radius:0;transform:rotate(45deg)}
+.lb.s.pt::before{content:"";position:absolute;left:50%;top:-9px;width:6px;height:6px;margin-left:-3px;background:#d9eef2}
+.lb.ilha{font-style:italic}.lb.ilha::before{display:none}
+.lb.s{color:#d9eef2;font-style:italic;text-shadow:0 0 4px #0e2e3a,0 0 8px #0e2e3a}
+.lb.big{font-size:clamp(11px,1.8vw,22px)}
+.compass{position:absolute;right:12px;top:12px;width:54px;height:54px}
+.scale{position:absolute;right:12px;bottom:12px;font-size:12px;color:#d9eef2;text-align:right}
+.scale i{display:block;height:6px;border:2px solid #d9eef2;border-top:0;margin-top:2px}
+@media(max-width:600px){.compass{width:36px;height:36px}}
+</style>
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.duo{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.duo .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<div class="wrap duo">
+<section>
+  <div class="map" id="map">
+    <img src="base.webp" alt="Mapa estilizado da costa da Paraíba, de João Pessoa à Baía da Traição">
+    <canvas id="cv"></canvas>
+    <div id="labels"></div>
+    <svg class="compass" viewBox="-30 -30 60 60" aria-label="Norte para cima"><circle r="27" fill="rgba(14,46,58,.8)" stroke="#d9eef2"/><path d="M0-4 7 20 0 14-7 20Z" fill="#d9eef2"/><text x="0" y="-9" text-anchor="middle" font-size="11" fill="#d9eef2" font-family="Barlow" font-weight="600">N</text></svg>
+    <div class="scale"><span>10 km</span><i id="bar"></i></div>
+  </div>
+</section>
+
+<style>
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:0}
+.card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card h2{font-size:15px;font-family:Barlow;font-weight:600;color:var(--mut);margin-bottom:2px}
+.big{font-family:"Barlow Condensed";font-weight:700;font-size:34px;line-height:1.1;display:flex;align-items:center;gap:10px}
+.big svg{width:30px;height:30px;flex:none}
+.card p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.tide svg{display:block;width:100%;height:150px;overflow:visible}
+.tide svg text{font:12px Barlow,sans-serif;fill:#d9eef2}
+.tide svg text.d{font-weight:600;fill:#eef0ea;font-size:13px}
+</style>
+<section class="now" aria-live="polite">
+  <div class="card"><h2>Maré na barra de Cabedelo</h2><div class="big"><svg id="tico" viewBox="-16 -16 32 32" aria-hidden="true"></svg><span id="tst">—</span></div><p id="tsub"></p></div>
+  <div class="card"><h2>Próximas marés</h2><p id="tnext" style="color:var(--ink)"></p></div>
+  <div class="card"><h2>Vento em João Pessoa</h2><div class="big"><svg id="wico" viewBox="-16 -16 32 32" aria-hidden="true"></svg><span id="wst">—</span></div><p id="wsub"></p></div>
+  <div class="card"><h2>Corrente costeira e ondas</h2><div class="big"><svg id="cico" viewBox="-16 -16 32 32" aria-hidden="true"></svg><span id="cst">—</span></div><p id="csub"></p></div>
+  <div class="card" style="grid-column:1/-1"><h2>Piscinas naturais: maré baixa durante o dia</h2><p id="pisc" style="color:var(--ink)"></p><p>Picãozinho, Seixas e Areia Vermelha são visitadas na maré baixa. Confirme com os operadores locais e a tábua da Marinha.</p></div>
+</section>
+</div>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:10px 0 16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sand);color:#1b2427;font-weight:600}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1b2427;font-weight:600}
+.tl{flex:1 1 420px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mut)}
+.tl output{color:var(--ink);font-weight:600;font-size:16px}
+.tl input{width:100%;height:36px;accent-color:var(--acc)}
+.tide{flex:1 1 100%}
+</style>
+<section class="wrap ctl" aria-label="Controles" style="padding-top:14px">
+  <div class="seg" role="group" aria-label="Camadas">
+    <button id="m-cur" aria-pressed="true">Correntes</button>
+    <button id="m-wind" aria-pressed="false">Vento</button>
+    <button id="m-both" aria-pressed="false">Ambos</button>
+  </div>
+  <button class="btn pri" id="play" aria-pressed="false">Avançar no tempo</button>
+  <button class="btn" id="agora">Agora</button>
+  <label class="tl">Horário mostrado: <output id="tv">—</output>
+    <input type="range" id="t" min="0" max="1" step="0.05" value="0"></label>
+  <div class="tide card"><h2>Nível da maré nos 4 dias: ▲ preamar · ▼ baixa-mar · ◆ horário mostrado</h2><svg id="tchart" role="img" aria-label="Curva do nível da maré com horários de preamar e baixa-mar"></svg></div>
+</section>
+
+<style>
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;padding:8px 0 24px}
+.read h2{font-size:26px;margin-bottom:6px}
+.read p{margin:0 0 10px;max-width:68ch}
+.key{display:flex;gap:10px;align-items:center;margin:6px 0}
+.key svg{flex:none;width:64px;height:16px}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding:14px 0 32px}
+.note p{margin:0 0 8px}
+</style>
+<section class="wrap read">
+  <div>
+    <h2>Como ler</h2>
+    <div class="key"><svg viewBox="0 0 64 16"><path d="M2 8H50" stroke="#eef0ea" stroke-width="2.5"/><path d="M50 3 60 8 50 13" fill="none" stroke="#eef0ea" stroke-width="2.5"/></svg><span><b>Traços contínuos</b>: correntes. Mais grossos e longos significa mais rápidos.</span></div>
+    <div class="key"><svg viewBox="0 0 64 16"><g fill="#eef0ea"><circle cx="6" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="30" cy="8" r="2"/><circle cx="42" cy="8" r="2"/><circle cx="54" cy="8" r="2.6"/></g></svg><span><b>Trilhas pontilhadas</b>: vento. Na terra, os pontos ficam escuros.</span></div>
+    <p>Os ícones de seta apontam para onde a água ou o ar vão. O losango na curva marca o horário mostrado no mapa.</p>
+  </div>
+  <div>
+    <h2>De onde vêm os números</h2>
+    <p><b>No mar aberto:</b> correntes previstas pelo modelo SMOC (Copernicus/Météo-France); aqui a corrente costeira corre para o norte-noroeste. <b>Vento:</b> previsão a 10 m dos modelos globais. <b>Maré:</b> nível do mar previsto em frente à barra de Cabedelo.</p>
+    <p><b>Nos estuários</b> dos rios Paraíba, Miriri e Mamanguape não há dado público de corrente. O desenho vem do modelo de enchimento do LAB.TAO, comandado pela maré prevista: quanto mais rápido o nível sobe ou desce, mais forte a corrente. A vazão dos rios não entra nesta versão.</p>
+  </div>
+</section>
+<section class="wrap note">
+  <p><b>Previsão de modelos, não medição — não use para navegação.</b> Os modelos têm resolução de cerca de 8 km e perdem precisão perto da costa. Para horários oficiais de preamar e baixa-mar, consulte as Tábuas de Marés da Marinha do Brasil (DHN/CHM).</p>
+  <p>Dados: <a href="https://open-meteo.com/" style="color:var(--ink)">Open-Meteo</a> (uso não comercial). Correntes e maré: Copernicus Marine Service, Météo-France SMOC, doi:10.48670/moi-00017 e doi:10.48670/moi-00016. Vento: modelos ECMWF, NOAA NCEP e DWD via Open-Meteo. Linha de costa: GSHHG, resolução completa (Wessel &amp; Smith, NOAA/NCEI, LGPL). Limites municipais: IBGE. Modelo dos estuários: LAB.TAO / ICTI-UFBA. Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.</p>
+  <p id="cite">Como citar: Sena, A. L. S. <i>Costa em Movimento: João Pessoa, Cabedelo e Região</i>. LAB.TAO / ICTI-UFBA. Zenodo. DOI em registro.</p>
+</section>
+
+<style>
+footer{position:relative;margin-top:8px;padding:90px 0 40px;overflow:hidden}
+footer svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.flogos{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 40px}
+.flogos img.l{height:84px;width:auto}.flogos img.u{height:112px;width:auto}
+.flogos i{width:2px;height:96px;background:rgba(255,255,255,.55)}
+.flinks{position:relative;text-align:center;margin:18px 0 0;font-weight:600}
+.flinks a{color:#fff}
+@media(max-width:600px){.flogos img.l{height:56px}.flogos img.u{height:80px}.flogos i{height:70px}}
+</style>
+<footer>
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60C200 20 400 100 600 60S1000 20 1200 70V400H0Z" fill="rgba(95,200,232,.10)"/>
+    <path d="M0 120C250 80 450 160 700 115S1050 90 1200 130V400H0Z" fill="rgba(43,155,196,.16)"/>
+    <path d="M0 200C220 160 480 240 720 195S1060 170 1200 210V400H0Z" fill="rgba(3,79,131,.55)"/>
+    <path d="M0 280C260 250 500 320 760 280S1080 260 1200 290V400H0Z" fill="rgba(2,40,78,.8)"/>
+  </svg>
+  <div class="flogos">
+    <img class="l" src="img/labtao.png" alt="LAB.TAO">
+    <i aria-hidden="true"></i>
+    <img class="u" src="img/ufba.png" alt="UFBA">
+  </div>
+  <p class="flinks"><a href="https://www.labtao.com.br">labtao.com.br</a> · <a href="https://www.instagram.com/labtao.ufba/">@labtao.ufba</a> · ICTI / UFBA</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=-35.05,S=-7.20,E=-34.60,N=-6.62,KX=Math.cos(6.9*Math.PI/180);
+const L=[['Oceano Atlântico',-34.70,-6.95,'s big'],['Rio Paraíba',-34.915,-7.06,'t ilha'],['Rio Mamanguape',-35.00,-6.80,'t ilha'],['Rio Miriri',-34.96,-6.885,'t ilha'],
+['João Pessoa',-34.865,-7.12,'t'],['Ponta do Seixas',-34.80,-7.165,'t pt'],['Cabedelo',-34.835,-6.985,'t'],['Bayeux',-34.93,-7.125,'t'],['Lucena',-34.895,-6.90,'t'],['Barra de Mamanguape',-34.935,-6.755,'t'],['Baía da Traição',-34.955,-6.69,'t'],
+['Picãozinho',-34.808,-7.105,'s pt'],['Areia Vermelha',-34.818,-6.955,'s pt']];
+$('labels').innerHTML=L.map(([n,lo,la,c])=>`<div class="lb ${c}" style="left:${(lo-W)/(E-W)*100}%;top:${(N-la)/(N-S)*100}%">${n}</div>`).join('');
+function scale(){$('bar').style.width=(10/(111.32*KX)/(E-W)*$('map').clientWidth)+'px'}
+new ResizeObserver(scale).observe($('map'));
+
+let mode='cur',playing=false,t=0,D=null,F=null;
+const modes={cur:'m-cur',wind:'m-wind',both:'m-both'};
+for(const k in modes)$(modes[k]).onclick=()=>{mode=k;for(const j in modes)$(modes[j]).setAttribute('aria-pressed',j===k);clearAll()};
+const setPlay=p=>{playing=p;$('play').textContent=p?'Pausar o tempo':'Avançar no tempo';$('play').setAttribute('aria-pressed',p)};
+$('play').onclick=()=>setPlay(!playing);
+$('t').oninput=e=>{t=+e.target.value;setPlay(false);ui()};
+$('agora').onclick=()=>{t=nowIdx();$('t').value=t;setPlay(false);ui()};
+
+const wall=s=>{const[d,h]=s.split('T');const[y,m,dd]=d.split('-').map(Number);const[hh,mi]=h.split(':').map(Number);return Date.UTC(y,m-1,dd,hh,mi)};
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmt=ms=>{const d=new Date(ms);return `${DIAS[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}h${String(d.getUTCMinutes()).padStart(2,'0')}`};
+const hm=ms=>{const d=new Date(ms);return `${String(d.getUTCHours()).padStart(2,'0')}h${String(d.getUTCMinutes()).padStart(2,'0')}`};
+const CARD=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'];
+const card=deg=>CARD[Math.round(((deg%360)+360)%360/45)%8];
+function fill(a){const o=a.slice();let last=null;for(let i=0;i<o.length;i++){if(o[i]==null)o[i]=last;else last=o[i]}last=null;for(let i=o.length-1;i>=0;i--){if(o[i]==null)o[i]=last;else last=o[i]}return o.map(v=>v==null?0:v)}
+const lerp=(a,x)=>{const i=Math.max(0,Math.min(a.length-2,Math.floor(x))),f=Math.max(0,Math.min(1,x-i));return a[i]*(1-f)+a[i+1]*f};
+function nowIdx(){const n=Date.now()-3*3600e3;return Math.max(0,Math.min(D.n-1,(n-D.t0)/3600e3))}
+let RMAX=1;
+function rate(x){const a=D.tide;return (lerp(a,Math.min(D.n-1,x+0.5))-lerp(a,Math.max(0,x-0.5)))}
+function extremes(){const a=D.tide,out=[];for(let i=1;i<a.length-1;i++){if(a[i]>=a[i-1]&&a[i]>a[i+1])out.push([i,'preamar',a[i]]);if(a[i]<=a[i-1]&&a[i]<a[i+1])out.push([i,'baixa-mar',a[i]])}return out}
+let EXT=[];
+function arrow(svg,deg,kind){ // deg: para onde vai (0=norte)
+  if(kind==='still'){svg.innerHTML='<path d="M-12 0H12" stroke="#ffb347" stroke-width="4"/><circle r="5" fill="#ffb347"/>';return}
+  svg.innerHTML=`<g transform="rotate(${deg})"><path d="M-3 13V-4H-9L0-14 9-4H3V13Z" fill="#ffb347"/></g>`}
+
+fetch('data/atual.json?v='+Date.now()).then(r=>r.json()).then(j=>{
+  const tide=fill(j.tide);
+  D={n:j.times.length,t0:wall(j.times[0]),tide,ex:j.exemplo,gen:j.gerado_em,
+     cur:j.current.map(p=>({lat:p.lat,lon:p.lon,u:fill(p.u),v:fill(p.v)})),wind:j.wind.map(p=>({lat:p.lat,lon:p.lon,u:fill(p.u),v:fill(p.v)})),
+     wh:j.wave&&j.wave.h?fill(j.wave.h):null};
+  RMAX=0;for(let i=1;i<D.n-1;i++)RMAX=Math.max(RMAX,Math.abs(tide[i+1]-tide[i-1])/2);
+  RMAX=RMAX||1;EXT=extremes();
+  $('demo').hidden=!D.ex;
+  {const g=wall(D.gen),nx=new Date(g+3*3600e3),hm=`${String(nx.getUTCHours()).padStart(2,'0')}h${String(nx.getUTCMinutes()).padStart(2,'0')}`;
+   $('stamp').innerHTML=`Previsão gerada em <b>${fmt(g)}</b><br>${D.ex?'dados de exemplo':`próxima por volta de ${hm} · Open-Meteo / Copernicus`}`;}
+  $('t').max=D.n-1;t=nowIdx();$('t').value=t;
+  chart();ui();
+  return fetch('field.json').then(r=>r.json());
+}).then(j=>{if(!j)return;const b=atob(j.w),wet=new Uint8Array(j.gx*j.gy);for(let i=0;i<wet.length;i++)wet[i]=(b.charCodeAt(i>>3)>>(7-(i&7)))&1;
+  F={gx:j.gx,gy:j.gy,tu:dec(j.tu),tv:dec(j.tv),cu:dec(j.cu),cv:dec(j.cv),wet,water:[],est:[]};for(let i=0;i<wet.length;i++)if(wet[i])F.water.push(i);
+  if(j.es){const e2=atob(j.es);for(let i=0;i<wet.length;i++)if((e2.charCodeAt(i>>3)>>(7-(i&7)))&1)F.est.push(i)}
+  F.ow=new Float32Array(F.gx*F.gy);for(let i=0;i<F.ow.length;i++)F.ow[i]=Math.hypot(F.cu[i],F.cv[i]);
+  seed();requestAnimationFrame(loop);
+}).catch(e=>{$('stamp').textContent='Não foi possível carregar os dados.';console.log(e)});
+const dec=s=>{const b=atob(s),a=new Float32Array(b.length);for(let i=0;i<b.length;i++){let v=b.charCodeAt(i);if(v>127)v-=256;a[i]=v/127}return a};
+
+// IDW fields per hour (cached)
+const cache=new Map();
+function idw(pts,h){
+  const key=(pts===D.cur?'c':'w')+h;if(cache.has(key))return cache.get(key);
+  const gx=F.gx,gy=F.gy,U=new Float32Array(gx*gy),V=new Float32Array(gx*gy);
+  const P=pts.map(p=>({x:(p.lon-W)/(E-W)*gx,y:(N-p.lat)/(N-S)*gy,u:p.u[h],v:p.v[h]}));
+  for(let j=0;j<gy;j+=2)for(let i=0;i<gx;i+=2){let su=0,sv=0,sw=0;for(const p of P){const d2=(i-p.x)**2+(j-p.y)**2+4;const w=1/(d2*d2);su+=w*p.u;sv+=w*p.v;sw+=w}
+    const u=su/sw,v=-sv/sw;for(let b=0;b<2&&j+b<gy;b++)for(let a=0;a<2&&i+a<gx;a++){U[(j+b)*gx+i+a]=u;V[(j+b)*gx+i+a]=v}}
+  const r={U,V};cache.set(key,r);if(cache.size>40)cache.delete(cache.keys().next().value);return r}
+function fieldAt(pts,x){const h=Math.max(0,Math.min(D.n-2,Math.floor(x))),f=x-h;return{a:idw(pts,h),b:idw(pts,h+1),f}}
+function val(F2,k){return[F2.a.U[k]*(1-F2.f)+F2.b.U[k]*F2.f,F2.a.V[k]*(1-F2.f)+F2.b.V[k]*F2.f]}
+function at(pts,x,lo,la){let su=0,sv=0,sw=0;for(const p of pts){const d2=((lo-p.lon)*KX)**2+(la-p.lat)**2+1e-5;const w=1/(d2*d2);su+=w*lerp(p.u,x);sv+=w*lerp(p.v,x);sw+=w}return[su/sw,sv/sw]}
+
+function ui(){
+  if(!D)return;
+  const ms=D.t0+t*3600e3;$('tv').textContent=fmt(ms)+(Math.abs(t-nowIdx())<0.3?' (agora)':'');
+  const e=-rate(t)/RMAX,a=Math.abs(e),lv=lerp(D.tide,t);
+  const st=a<0.15?'Estofo':e<0?'Enchendo':'Vazando';
+  $('tst').textContent=st;
+  $('tsub').textContent=`nível ${lv>=0?'+':''}${lv.toFixed(2)} m · corrente ${Math.round(Math.min(1,a)*100)}% da máxima do período`;
+  // enchente: água entra no estuário do Paraíba (para sul-sudoeste), vazante: sai (para norte-nordeste)
+  arrow($('tico'),e<0?200:20,a<0.15?'still':'');
+  const nx=EXT.filter(x=>x[0]>t).slice(0,3);
+  $('tnext').innerHTML=nx.map(([i,k,h])=>`${k} às <b>${hm(D.t0+i*3600e3)}</b> (${h>=0?'+':''}${h.toFixed(2)} m)`).join('<br>')||'—';
+  const [wu,wv]=at(D.wind,t,-34.86,-7.12),ws=Math.hypot(wu,wv),wto=Math.atan2(wu,wv)*180/Math.PI;
+  $('wst').textContent=`${ws.toFixed(1)} m/s`;$('wsub').textContent=`vindo de ${card(wto+180)} (${Math.round(ws*3.6)} km/h)`;arrow($('wico'),wto,'');
+  const [cu,cv]=at(D.cur,t,-34.78,-6.97),cs=Math.hypot(cu,cv),cto=Math.atan2(cu,cv)*180/Math.PI;
+  $('cst').textContent=`${cs.toFixed(2)} m/s`;$('csub').textContent=`para ${card(cto)} em frente a Cabedelo${D.wh?` · ondas ${lerp(D.wh,t).toFixed(1)} m`:''}`;arrow($('cico'),cto,'');
+  const day=EXT.filter(x=>x[1]==='baixa-mar'&&x[0]>t-1&&(()=>{const hh=new Date(D.t0+x[0]*3600e3).getUTCHours();return hh>=6&&hh<=17})()).slice(0,3);
+  $('pisc').innerHTML=day.map(([i,k,h])=>`${fmt(D.t0+i*3600e3)} · ${h>=0?'+':''}${h.toFixed(2)} m`).join('<br>')||'Nenhuma maré baixa durante o dia no período mostrado.';
+  chartMark();
+}
+let CS=null;
+function chart(){if(!D)return;const svg=$('tchart'),w=svg.clientWidth||800,H=150,top=24,bot=108,a=D.tide,mn=Math.min(...a),mx=Math.max(...a);
+  const X=i=>8+i/(D.n-1)*(w-16),Y=v=>bot-(v-mn)/(mx-mn||1)*(bot-top);CS={X,Y};
+  let g='';
+  for(let i=0;i<D.n;i++){const d=new Date(D.t0+i*3600e3);if(d.getUTCHours()===0){g+=`<line x1="${X(i)}" y1="4" x2="${X(i)}" y2="${H-24}" stroke="#4d7b99" stroke-dasharray="3 3"/>`}
+    if(d.getUTCHours()===12){g+=`<text class="d" x="${X(i)}" y="${H-4}" text-anchor="middle">${DIAS[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}</text>`}}
+  g+=`<polyline points="${a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#d9eef2" stroke-width="2"/>`;
+  const small=w<560;
+  for(const[i,k,h] of EXT){const x=X(i),y=Y(h),up=k==='preamar',hr=String(new Date(D.t0+i*3600e3).getUTCHours()).padStart(2,'0')+'h';
+    g+=up?`<path d="M${x-5} ${y-4}L${x+5} ${y-4}L${x} ${y-12}Z" fill="#eef0ea"/>`:`<path d="M${x-5} ${y+4}L${x+5} ${y+4}L${x} ${y+12}Z" fill="#eef0ea"/>`;
+    if(!small||up)g+=`<text x="${x}" y="${up?y-16:y+25}" text-anchor="middle">${hr}</text>`;
+    else g+=`<text x="${x}" y="${y+25}" text-anchor="middle">${hr}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.innerHTML=g+'<g id="mk"></g>';chartMark()}
+function chartMark(){if(!CS)return;const x=CS.X(t),y=CS.Y(lerp(D.tide,t)),nx=CS.X(nowIdx());
+  $('mk').innerHTML=`<line x1="${nx}" y1="4" x2="${nx}" y2="126" stroke="#eef0ea" stroke-width="1"/><line x1="${x}" y1="4" x2="${x}" y2="126" stroke="#ffb347" stroke-width="2"/><path d="M${x} ${y-7}L${x+6} ${y}L${x} ${y+7}L${x-6} ${y}Z" fill="#ffb347"/>`}
+const cro=new ResizeObserver(()=>chart());cro.observe($('tchart'));
+
+const cv=$('cv'),ctx=cv.getContext('2d');let cw=0,ch=0;
+function size(){const dpr=Math.min(2,devicePixelRatio||1);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*dpr;cv.height=ch*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);clearAll()}
+const ro=new ResizeObserver(size);ro.observe(cv);
+function clearAll(){ctx.clearRect(0,0,cw,ch);if(F)seed()}
+let P=[],Q=[];
+function spawnW(p){const src=F.est.length&&Math.random()<0.25?F.est:F.water,k=src[(Math.random()*src.length)|0];p.x=(k%F.gx)+Math.random();p.y=Math.floor(k/F.gx)+Math.random();p.a=(Math.random()*80)|0;return p}
+function spawnA(p){p.x=Math.random()*F.gx;p.y=Math.random()*F.gy;p.a=(Math.random()*60)|0;return p}
+function seed(){const k=Math.min(1,cw/900);P=Array.from({length:Math.round(2600*k)+400},()=>spawnW({}));Q=Array.from({length:Math.round(900*k)+200},()=>spawnA({}))}
+function samp(a,x,y){const gx=F.gx,gy=F.gy;let i=Math.floor(x),j=Math.floor(y);if(i<0||j<0||i>=gx-1||j>=gy-1)return 0;const fx=x-i,fy=y-j,k=j*gx+i;return a[k]*(1-fx)*(1-fy)+a[k+1]*fx*(1-fy)+a[k+gx]*(1-fx)*fy+a[k+gx+1]*fx*fy}
+const cell=(x,y)=>Math.min(F.gx-1,Math.max(0,x|0))+Math.min(F.gy-1,Math.max(0,y|0))*F.gx;
+const wetAt=(x,y)=>{const i=x|0,j=y|0;return i>=0&&j>=0&&i<F.gx&&j<F.gy&&F.wet[j*F.gx+i]};
+let fr=0,last=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);if(!F||!cw)return;
+  const dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(playing){t+=dt*1.2;if(t>D.n-1)t=0;$('t').value=t;if(fr%8===0)ui()}
+  fr++;
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,0.075)';ctx.fillRect(0,0,cw,ch);ctx.globalCompositeOperation='source-over';
+  const sx=cw/F.gx,sy=ch/F.gy,e=-rate(t)/RMAX;
+  if(mode!=='wind'){
+    const C=fieldAt(D.cur,t);ctx.lineCap='round';ctx.strokeStyle='rgba(238,240,234,0.85)';
+    for(const p of P){const k=cell(p.x,p.y),ow=F.ow[k],[ru,rv]=val(C,k);
+      const u=samp(F.tu,p.x,p.y)*e*0.9+ow*ru*0.75,v=samp(F.tv,p.x,p.y)*e*0.9+ow*rv*0.75,sp=Math.hypot(u,v);
+      const nx=p.x+u*0.55,ny=p.y+v*0.55;
+      if(sp>0.01){ctx.lineWidth=0.6+sp*2.2;ctx.beginPath();ctx.moveTo(p.x*sx,p.y*sy);ctx.lineTo(nx*sx,ny*sy);ctx.stroke()}
+      p.x=nx;p.y=ny;if(++p.a>90||!wetAt(nx,ny)||sp<0.004&&Math.random()<0.05)spawnW(p)}
+  }
+  if(mode!=='cur'&&fr%2===0){
+    const Wd=fieldAt(D.wind,t);
+    for(const p of Q){const k=cell(p.x,p.y),[u0,v0]=val(Wd,k),wet=wetAt(p.x,p.y),f=(wet?1:0.6)/6;
+      p.x+=u0*f*1.1;p.y+=v0*f*1.1;
+      ctx.fillStyle=wet?'rgba(217,238,242,0.95)':'rgba(35,40,42,0.85)';ctx.beginPath();ctx.arc(p.x*sx,p.y*sy,wet?1.6:1.3,0,6.283);ctx.fill();
+      if(++p.a>70||p.x<0||p.y<0||p.x>F.gx||p.y>F.gy)spawnA(p)}
+  }
+}
+}
+</script>
+</body>
+</html>
