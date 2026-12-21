@@ -18,10 +18,15 @@ jobs:
           python-version: "3.12"
       - name: Baixar maré, correntes e vento
         run: python scripts/atualizar.py
+      - name: Arquivar a coleta (série para validação)
+        run: |
+          d=data/arquivo/$(date -u +%Y/%m)
+          mkdir -p "$d"
+          gzip -9 -n -c data/atual.json > "$d/$(date -u +%Y-%m-%dT%H%MZ).json.gz"
       - name: Gravar se mudou
         run: |
           git config user.name "labtao-bot"
           git config user.email "labtao-bot@users.noreply.github.com"
-          git add data/atual.json
+          git add data/atual.json data/arquivo
           git diff --cached --quiet || git commit -m "dados: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
