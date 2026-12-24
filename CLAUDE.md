@@ -17,6 +17,10 @@ Site: https://labtao-ufba.github.io/costa-em-movimento-pb/ · DOI de todas as ve
 - Os horários das piscinas são previsão de modelo: o texto manda confirmar com os operadores locais e a tábua da Marinha para o Porto de Cabedelo. Mantenha esse aviso.
 - O recorte anterior (até a Baía da Traição, com Mamanguape e Miriri) foi abandonado antes da v1.0.0 para ganhar detalhe.
 
+## Correção de 30 minutos (SMOC)
+
+A Open-Meteo rotula o nível do mar e as correntes do SMOC 30 min antes da hora do arquivo original do Copernicus Marine (o valor das 00h30 chega como 00h00). `data/atual.json` e `data/arquivo/` guardam os valores brutos, **sem** correção; quem usar esses arquivos precisa somar 30 min. A página corrige na exibição com a constante `ATRASO` em `index.html`. Se a Open-Meteo corrigir a fonte, `ATRASO` precisa virar 0. Vento e ondas não são alterados.
+
 ## Regras comuns (programa Costa em Movimento, LAB.TAO / ICTI-UFBA)
 
 - Responda e escreva em português do Brasil. Coordenador: Prof. André Luis Sousa Sena (ORCID 0000-0001-8370-9987).

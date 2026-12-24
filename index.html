@@ -211,9 +211,14 @@ const card=deg=>CARD[Math.round(((deg%360)+360)%360/45)%8];
 function fill(a){const o=a.slice();let last=null;for(let i=0;i<o.length;i++){if(o[i]==null)o[i]=last;else last=o[i]}last=null;for(let i=o.length-1;i>=0;i--){if(o[i]==null)o[i]=last;else last=o[i]}return o.map(v=>v==null?0:v)}
 const lerp=(a,x)=>{const i=Math.max(0,Math.min(a.length-2,Math.floor(x))),f=Math.max(0,Math.min(1,x-i));return a[i]*(1-f)+a[i+1]*f};
 function nowIdx(){const n=Date.now()-3*3600e3;return Math.max(0,Math.min(D.n-1,(n-D.t0)/3600e3))}
+// A Open-Meteo rotula o nível do mar e as correntes do SMOC 30 min antes da hora do arquivo original do
+// Copernicus (00h30 vira 00h00). data/atual.json guarda os valores brutos; a correção é feita só aqui.
+// Se a Open-Meteo corrigir a fonte, mude ATRASO para 0. Vento e ondas não são afetados.
+const ATRASO=0.5; // horas
+const smoc=x=>Math.max(0,x-ATRASO); // posição, na série bruta, do valor que vale na hora x
 let RMAX=1;
-function rate(x){const a=D.tide;return (lerp(a,Math.min(D.n-1,x+0.5))-lerp(a,Math.max(0,x-0.5)))}
-function extremes(){const a=D.tide,out=[];for(let i=1;i<a.length-1;i++){if(a[i]>=a[i-1]&&a[i]>a[i+1])out.push([i,'preamar',a[i]]);if(a[i]<=a[i-1]&&a[i]<a[i+1])out.push([i,'baixa-mar',a[i]])}return out}
+function rate(x){x=smoc(x);const a=D.tide;return (lerp(a,Math.min(D.n-1,x+0.5))-lerp(a,Math.max(0,x-0.5)))}
+function extremes(){const a=D.tide,out=[];for(let i=1;i<a.length-1;i++){if(a[i]>=a[i-1]&&a[i]>a[i+1])out.push([i+ATRASO,'preamar',a[i]]);if(a[i]<=a[i-1]&&a[i]<a[i+1])out.push([i+ATRASO,'baixa-mar',a[i]])}return out}
 let EXT=[];
 function arrow(svg,deg,kind){ // deg: para onde vai (0=norte)
   if(kind==='still'){svg.innerHTML='<path d="M-12 0H12" stroke="#ffb347" stroke-width="4"/><circle r="5" fill="#ffb347"/>';return}
@@ -256,7 +261,7 @@ function at(pts,x,lo,la){let su=0,sv=0,sw=0;for(const p of pts){const d2=((lo-p.
 function ui(){
   if(!D)return;
   const ms=D.t0+t*3600e3;$('tv').textContent=fmt(ms)+(Math.abs(t-nowIdx())<0.3?' (agora)':'');
-  const e=-rate(t)/RMAX,a=Math.abs(e),lv=lerp(D.tide,t);
+  const e=-rate(t)/RMAX,a=Math.abs(e),lv=lerp(D.tide,smoc(t));
   const st=a<0.15?'Estofo':e<0?'Enchendo':'Vazando';
   $('tst').textContent=st;
   $('tsub').textContent=`nível ${lv>=0?'+':''}${lv.toFixed(2)} m · corrente ${Math.round(Math.min(1,a)*100)}% da máxima do período`;
@@ -266,7 +271,7 @@ function ui(){
   $('tnext').innerHTML=nx.map(([i,k,h])=>`${k} às <b>${hm(D.t0+i*3600e3)}</b> (${h>=0?'+':''}${h.toFixed(2)} m)`).join('<br>')||'—';
   const [wu,wv]=at(D.wind,t,-34.86,-7.12),ws=Math.hypot(wu,wv),wto=Math.atan2(wu,wv)*180/Math.PI;
   $('wst').textContent=`${ws.toFixed(1)} m/s`;$('wsub').textContent=`vindo de ${card(wto+180)} (${Math.round(ws*3.6)} km/h)`;arrow($('wico'),wto,'');
-  const [cu,cv]=at(D.cur,t,-34.78,-6.97),cs=Math.hypot(cu,cv),cto=Math.atan2(cu,cv)*180/Math.PI;
+  const [cu,cv]=at(D.cur,smoc(t),-34.78,-6.97),cs=Math.hypot(cu,cv),cto=Math.atan2(cu,cv)*180/Math.PI;
   $('cst').textContent=`${cs.toFixed(2)} m/s`;$('csub').textContent=`para ${card(cto)} em frente a Cabedelo${D.wh?` · ondas ${lerp(D.wh,t).toFixed(1)} m`:''}`;arrow($('cico'),cto,'');
   const day=EXT.filter(x=>x[1]==='baixa-mar'&&x[0]>t-1&&(()=>{const hh=new Date(D.t0+x[0]*3600e3).getUTCHours();return hh>=6&&hh<=17})()).slice(0,3);
   $('pisc').innerHTML=day.map(([i,k,h])=>`${fmt(D.t0+i*3600e3)} · ${h>=0?'+':''}${h.toFixed(2)} m`).join('<br>')||'Nenhuma maré baixa durante o dia no período mostrado.';
@@ -278,14 +283,14 @@ function chart(){if(!D)return;const svg=$('tchart'),w=svg.clientWidth||800,H=150
   let g='';
   for(let i=0;i<D.n;i++){const d=new Date(D.t0+i*3600e3);if(d.getUTCHours()===0){g+=`<line x1="${X(i)}" y1="4" x2="${X(i)}" y2="${H-24}" stroke="#4d7b99" stroke-dasharray="3 3"/>`}
     if(d.getUTCHours()===12){g+=`<text class="d" x="${X(i)}" y="${H-4}" text-anchor="middle">${DIAS[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}</text>`}}
-  g+=`<polyline points="${a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#d9eef2" stroke-width="2"/>`;
+  g+=`<polyline points="${a.map((v,i)=>X(i+ATRASO).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#d9eef2" stroke-width="2"/>`;
   const small=w<560;
-  for(const[i,k,h] of EXT){const x=X(i),y=Y(h),up=k==='preamar',hr=String(new Date(D.t0+i*3600e3).getUTCHours()).padStart(2,'0')+'h';
+  for(const[i,k,h] of EXT){const x=X(i),y=Y(h),up=k==='preamar',hr=hm(D.t0+i*3600e3);
     g+=up?`<path d="M${x-5} ${y-4}L${x+5} ${y-4}L${x} ${y-12}Z" fill="#eef0ea"/>`:`<path d="M${x-5} ${y+4}L${x+5} ${y+4}L${x} ${y+12}Z" fill="#eef0ea"/>`;
     if(!small||up)g+=`<text x="${x}" y="${up?y-16:y+25}" text-anchor="middle">${hr}</text>`;
     else g+=`<text x="${x}" y="${y+25}" text-anchor="middle">${hr}</text>`}
   svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.innerHTML=g+'<g id="mk"></g>';chartMark()}
-function chartMark(){if(!CS)return;const x=CS.X(t),y=CS.Y(lerp(D.tide,t)),nx=CS.X(nowIdx());
+function chartMark(){if(!CS)return;const x=CS.X(t),y=CS.Y(lerp(D.tide,smoc(t))),nx=CS.X(nowIdx());
   $('mk').innerHTML=`<line x1="${nx}" y1="4" x2="${nx}" y2="126" stroke="#eef0ea" stroke-width="1"/><line x1="${x}" y1="4" x2="${x}" y2="126" stroke="#ffb347" stroke-width="2"/><path d="M${x} ${y-7}L${x+6} ${y}L${x} ${y+7}L${x-6} ${y}Z" fill="#ffb347"/>`}
 const cro=new ResizeObserver(()=>chart());cro.observe($('tchart'));
 
@@ -309,7 +314,7 @@ function loop(now){
   ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,0.075)';ctx.fillRect(0,0,cw,ch);ctx.globalCompositeOperation='source-over';
   const sx=cw/F.gx,sy=ch/F.gy,e=-rate(t)/RMAX;
   if(mode!=='wind'){
-    const C=fieldAt(D.cur,t);ctx.lineCap='round';ctx.strokeStyle='rgba(238,240,234,0.85)';
+    const C=fieldAt(D.cur,smoc(t));ctx.lineCap='round';ctx.strokeStyle='rgba(238,240,234,0.85)';
     for(const p of P){const k=cell(p.x,p.y),ow=F.ow[k],[ru,rv]=val(C,k);
       const u=samp(F.tu,p.x,p.y)*e*0.9+ow*ru*0.75,v=samp(F.tv,p.x,p.y)*e*0.9+ow*rv*0.75,sp=Math.hypot(u,v);
       const nx=p.x+u*0.55,ny=p.y+v*0.55;
