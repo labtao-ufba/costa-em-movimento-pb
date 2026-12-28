@@ -24,7 +24,7 @@ O GitHub Actions roda `scripts/atualizar.py` a cada 3 horas e grava `data/atual.
 | `index.html` | A página (mapa, partículas, painéis, linha do tempo). |
 | `base.webp` | Fundo do mapa (linha de costa GSHHG e limites IBGE). |
 | `field.json` | Campo de corrente de maré dos estuários, máscara de água e de estuário. |
-| `data/atual.json` | Dados de 1 dia antes até 3 dias à frente, de hora em hora. O nível do mar e as correntes estão como a Open-Meteo os entrega, rotulados 30 min antes da hora do modelo; a página corrige isso na exibição. |
+| `data/atual.json` | Dados de 1 dia antes até 3 dias à frente, de hora em hora. Nas coletas até 27/12/2026 15h18 UTC, o nível do mar e as correntes estão rotulados 30 min antes da hora certa; a Open-Meteo corrigiu a fonte em seguida. |
 | `scripts/atualizar.py` | Coleta na Open-Meteo, sem dependências externas. |
 | `.github/workflows/atualizar.yml` | Agenda a atualização. |
 
